@@ -2030,3 +2030,77 @@ img {
   font-weight: 700;
   color: var(--ink-secondary);
 }
+
+/* ==================== Quick-Select Coat / Colour Chips ==================== */
+.coat-chip-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.coat-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 13px;
+  border-radius: var(--radius-full);
+  border: var(--bw-strong) solid var(--border);
+  background: var(--surface-muted);
+  color: var(--ink-secondary);
+  font-size: 0.86rem;
+  font-weight: 700;
+  transition: background var(--t-fast), border-color var(--t-fast), color var(--t-fast), transform var(--t-fast);
+}
+
+.coat-chip:hover {
+  border-color: var(--border-strong);
+  color: var(--ink);
+}
+
+.coat-chip:active {
+  transform: scale(0.96);
+}
+
+.coat-chip.active {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: var(--brand-ink);
+}
+
+.coat-swatch {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(128, 128, 128, 0.55);
+  flex-shrink: 0;
+}
+
+.coat-chip.active .coat-swatch {
+  border-color: rgba(255, 255, 255, 0.9);
+}
+
+.swatch-bw {
+  background: linear-gradient(135deg, #16181a 50%, #f8fafc 50%);
+}
+
+.swatch-black {
+  background: #141618;
+}
+
+.swatch-wb {
+  background: linear-gradient(135deg, #f8fafc 48%, #647f9e 52%);
+}
+
+.swatch-red {
+  background: #9f3322;
+}
+
+.swatch-black-belted {
+  background: linear-gradient(90deg, #141618 0 32%, #f8fafc 32% 68%, #141618 68% 100%);
+}
+
+.swatch-red-belted {
+  background: linear-gradient(90deg, #9f3322 0 32%, #f8fafc 32% 68%, #9f3322 68% 100%);
+}
+

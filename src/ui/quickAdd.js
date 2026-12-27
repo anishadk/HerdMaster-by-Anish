@@ -2,18 +2,20 @@
 
 import {
   BREEDS,
+  COAT_COLOURS,
   cleanBrandId,
   isValidBrandId,
   normalizeCow,
 } from '../models.js';
 import { getAllTagOptions } from '../db.js';
-import { esc, openModal, showToast } from './components.js';
+import { esc, openModal, renderCoatColourChips, showToast } from './components.js';
 import { icon } from './icons.js';
 
 export function openQuickAddModal({ getCows, getSettings, onSaveCow, onOpenCow }) {
   const settings = getSettings();
   const tagOptions = getAllTagOptions(settings);
   let selectedTags = new Set();
+  let selectedCoatColour = '';
   let expanded = false;
   let savedCount = 0;
 
@@ -77,6 +79,11 @@ export function openQuickAddModal({ getCows, getSettings, onSaveCow, onOpenCow }
               <label for="qa-dob" class="field-label">Birth Date</label>
               <input type="date" id="qa-dob" class="input" />
             </div>
+          </div>
+
+          <div class="field mb-3">
+            <span class="field-label">Coat / Colour (quick select)</span>
+            ${renderCoatColourChips(COAT_COLOURS, '', 'data-qa-coat')}
           </div>
 
           <div class="field mb-3">
@@ -156,6 +163,18 @@ export function openQuickAddModal({ getCows, getSettings, onSaveCow, onOpenCow }
     toggleMoreBtn.setAttribute('aria-expanded', String(expanded));
   });
 
+  el.querySelectorAll('[data-qa-coat]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const colour = btn.dataset.qaCoat;
+      selectedCoatColour = selectedCoatColour === colour ? '' : colour;
+      el.querySelectorAll('[data-qa-coat]').forEach((b) => {
+        const active = b.dataset.qaCoat === selectedCoatColour;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+    });
+  });
+
   el.querySelectorAll('[data-qa-tag]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const tag = btn.dataset.qaTag;
@@ -185,6 +204,11 @@ export function openQuickAddModal({ getCows, getSettings, onSaveCow, onOpenCow }
     el.querySelector('#qa-dam').value = '';
     el.querySelector('#qa-calving').value = '';
     el.querySelector('#qa-notes').value = '';
+    selectedCoatColour = '';
+    el.querySelectorAll('[data-qa-coat]').forEach((b) => {
+      b.classList.remove('active');
+      b.setAttribute('aria-pressed', 'false');
+    });
     selectedTags = new Set();
     el.querySelectorAll('[data-qa-tag]').forEach((b) => b.classList.remove('active'));
     errEl.classList.add('hidden');
@@ -225,6 +249,7 @@ export function openQuickAddModal({ getCows, getSettings, onSaveCow, onOpenCow }
       earTag5: earInput.value.trim(),
       breed: el.querySelector('#qa-breed').value,
       birthDate: el.querySelector('#qa-dob').value,
+      coatColour: selectedCoatColour,
       colourNotes: el.querySelector('#qa-colour').value.trim(),
       damTag: el.querySelector('#qa-dam').value.trim(),
       expectedCalvingDate: el.querySelector('#qa-calving').value,

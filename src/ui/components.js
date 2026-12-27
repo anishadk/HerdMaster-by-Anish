@@ -193,7 +193,13 @@ export function renderCowCard(cow, thumbUrl) {
   const subParts = [];
   if (cow.breed) subParts.push(esc(cow.breed));
   if (age) subParts.push(esc(age));
-  if (cow.colourNotes) subParts.push(esc(cow.colourNotes));
+  if (cow.coatColour) subParts.push(esc(cow.coatColour));
+  if (
+    cow.colourNotes &&
+    cow.colourNotes.trim().toLowerCase() !== (cow.coatColour || '').trim().toLowerCase()
+  ) {
+    subParts.push(esc(cow.colourNotes));
+  }
 
   return `
     <button type="button" class="cow-card ${cow.status !== 'active' ? 'is-archived' : ''}" data-open-cow="${esc(cow.id)}">
@@ -248,6 +254,40 @@ export function renderUdderGrid(udder) {
         }).join('')}
       </div>
       <div class="udder-orientation">▼ Back (Tail)</div>
+    </div>
+  `;
+}
+
+// Coat / Colour quick-select chips with subtle visual swatches
+const COAT_SWATCH_CLASS = {
+  'Black & White': 'swatch-bw',
+  'Pure Black': 'swatch-black',
+  'White / Blue': 'swatch-wb',
+  Red: 'swatch-red',
+  'Black Belted': 'swatch-black-belted',
+  'Red Belted': 'swatch-red-belted',
+};
+
+export function renderCoatColourChips(options, selected = '', dataAttr = 'data-coat-colour') {
+  return `
+    <div class="coat-chip-grid" role="group" aria-label="Quick-select coat colour">
+      ${options
+        .map((colour) => {
+          const active = selected === colour;
+          const swatchCls = COAT_SWATCH_CLASS[colour] || '';
+          return `
+            <button
+              type="button"
+              class="coat-chip ${active ? 'active' : ''}"
+              ${dataAttr}="${esc(colour)}"
+              aria-pressed="${active}"
+            >
+              <span class="coat-swatch ${swatchCls}" aria-hidden="true"></span>
+              <span>${esc(colour)}</span>
+            </button>
+          `;
+        })
+        .join('')}
     </div>
   `;
 }

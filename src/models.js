@@ -3,13 +3,24 @@
 export const APP_SCHEMA_VERSION = 1;
 
 export const BREEDS = [
+  'Holstein Friesian (Black & White)',
   'British Friesian',
-  'Holstein',
-  'Jersey Cross',
-  'Blue / Belgian Blue Cross',
-  'Angus Cross',
-  'Hereford Cross',
+  'Belted Galloway',
+  'Red Belted Galloway / Cross',
+  'Belgian Blue (Blue / Cross)',
+  'Angus (including Angus Bull / Cross)',
+  'Red Jersey',
+  'Pure Black',
   'Other',
+];
+
+export const COAT_COLOURS = [
+  'Black & White',
+  'Pure Black',
+  'White / Blue',
+  'Red',
+  'Black Belted',
+  'Red Belted',
 ];
 
 export const DEFAULT_TRAIT_TAGS = [
@@ -172,6 +183,7 @@ export function normalizeCow(raw = {}) {
     statusDate: raw.statusDate || '',
     statusReason: raw.statusReason || '',
     breed: BREEDS.includes(raw.breed) ? raw.breed : (raw.breed || ''),
+    coatColour: String(raw.coatColour || '').trim(),
     colourNotes: String(raw.colourNotes || ''),
     birthDate: raw.birthDate || '',
     udder: {
@@ -520,6 +532,7 @@ export function cowMatchesSearch(cow, rawQuery) {
     cow.id.replace(/^0+/, ''),
     cow.earTag5,
     cow.breed,
+    cow.coatColour,
     cow.colourNotes,
     cow.notes,
     cow.damTag,
@@ -560,6 +573,7 @@ export function cowsToCSV(cows) {
     'Breed',
     'Birth Date',
     'Age',
+    'Coat / Colour',
     'Colour / Markings',
     'Health Status',
     'Status Summary',
@@ -599,6 +613,7 @@ export function cowsToCSV(cows) {
       cow.breed,
       cow.birthDate,
       calculateAge(cow.birthDate) || '',
+      cow.coatColour,
       cow.colourNotes,
       st.level.toUpperCase(),
       st.reasons.join('; '),

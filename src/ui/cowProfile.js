@@ -5,6 +5,7 @@
 import {
   ARCHIVE_STATUSES,
   BREEDS,
+  COAT_COLOURS,
   CALVING_EASE_OPTIONS,
   QUARTER_KEYS,
   QUARTER_STATES,
@@ -30,6 +31,7 @@ import {
   esc,
   openLightbox,
   openModal,
+  renderCoatColourChips,
   renderUdderGrid,
   showToast,
 } from './components.js';
@@ -413,16 +415,17 @@ export async function renderCowProfileView({
           <label for="pf-breed" class="field-label">Breed</label>
           <select id="pf-breed" class="select">
             <option value="">Not specified</option>
+            ${
+              cow.breed && !BREEDS.includes(cow.breed)
+                ? `<option value="${esc(cow.breed)}" selected>${esc(cow.breed)} (saved)</option>`
+                : ''
+            }
             ${BREEDS.map((b) => `<option value="${esc(b)}" ${cow.breed === b ? 'selected' : ''}>${esc(b)}</option>`).join('')}
           </select>
         </div>
         <div class="field">
           <label for="pf-dob" class="field-label">Birth Date ${age ? `<strong style="color:var(--brand)">(${esc(age)})</strong>` : ''}</label>
           <input type="date" id="pf-dob" class="input" value="${esc(cow.birthDate)}" />
-        </div>
-        <div class="field">
-          <label for="pf-colour" class="field-label">Colour / Marking Notes</label>
-          <input type="text" id="pf-colour" class="input" value="${esc(cow.colourNotes)}" placeholder="e.g. mostly white, black head" />
         </div>
         <div class="field">
           <label for="pf-due" class="field-label">Expected Calving Date</label>
@@ -432,6 +435,16 @@ export async function renderCowProfileView({
           <label for="pf-last-calved" class="field-label">Last Calved Date</label>
           <input type="date" id="pf-last-calved" class="input" value="${esc(cow.lastCalvedDate)}" />
         </div>
+      </div>
+
+      <div class="field mt-3">
+        <span class="field-label">Coat / Colour (quick select)</span>
+        ${renderCoatColourChips(COAT_COLOURS, cow.coatColour, 'data-pf-coat')}
+      </div>
+
+      <div class="field mt-3">
+        <label for="pf-colour" class="field-label">Colour / Marking Notes</label>
+        <input type="text" id="pf-colour" class="input" value="${esc(cow.colourNotes)}" placeholder="e.g. mostly white, black head" />
       </div>
     </section>
 
@@ -756,6 +769,16 @@ export async function renderCowProfileView({
   bindField('#pf-due', 'expectedCalvingDate');
   bindField('#pf-last-calved', 'lastCalvedDate');
   bindField('#pf-notes', 'notes', (v) => v.trim());
+
+  // Coat / Colour quick-select chips
+  container.querySelectorAll('[data-pf-coat]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const colour = btn.dataset.pfCoat;
+      const next = cow.coatColour === colour ? '' : colour;
+      await onUpdateCow({ ...cow, coatColour: next });
+      showToast(next ? `Coat set to ${next}` : 'Coat colour cleared', 'success', 1400);
+    });
+  });
 
   // Status / Archive
   const saveStatus = async () => {

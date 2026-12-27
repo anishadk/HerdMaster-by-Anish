@@ -1,7 +1,7 @@
 // HerdMaster by Anish — Offline-First Service Worker
 // Caches the full app shell so every view, icon, and script works 100% offline.
 
-const CACHE_NAME = 'herdmaster-cache-v2';
+const CACHE_NAME = 'herdmaster-cache-v3';
 
 const APP_SHELL = [
   './',
