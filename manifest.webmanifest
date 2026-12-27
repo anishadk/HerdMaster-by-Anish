@@ -1,0 +1,48 @@
+{
+  "name": "HerdMaster by Anish",
+  "short_name": "HerdMaster",
+  "description": "Offline-first dairy herd identification, udder tracker, family tree, lameness & calving log for farm use.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#1b5d39",
+  "theme_color": "#1b5d39",
+  "categories": ["productivity", "utilities"],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Quick Add Cow",
+      "short_name": "Add Cow",
+      "description": "Quickly add a cow by 4-digit freeze-brand number",
+      "url": "./index.html#add",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Calving Timeline",
+      "short_name": "Calving",
+      "description": "View upcoming calving dates",
+      "url": "./index.html#calving",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}

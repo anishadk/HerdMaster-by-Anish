@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>HerdMaster by Anish — Dairy Herd Manager</title>
+  <meta name="description" content="Offline-first Progressive Web App for identifying and managing dairy cows: 4-digit freeze-brand IDs, udder tracker, parlour notes, family tree, lameness & treatment history, and calving timeline." />
+  <meta name="theme-color" content="#1b5d39" id="meta-theme-color" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="HerdMaster" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="64x64" href="./icons/favicon-64.png" />
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+  <link rel="stylesheet" href="./styles/tokens.css" />
+  <link rel="stylesheet" href="./styles/app.css" />
+  <script>
+    // Apply saved theme immediately before first paint to prevent flash
+    (function () {
+      try {
+        var t = localStorage.getItem('herdmaster_theme');
+        if (t === 'dark' || t === 'contrast' || t === 'light') {
+          document.documentElement.setAttribute('data-theme', t);
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Persistent Top Header -->
+    <header class="top-bar" id="top-bar">
+      <div class="top-bar-inner">
+        <div class="brand-group" id="brand-home" role="button" tabindex="0" aria-label="Go to Herd list">
+          <img src="./icons/icon-192.png" alt="HerdMaster" class="brand-icon" width="36" height="36" />
+          <div class="brand-text">
+            <span class="brand-name">HerdMaster</span>
+            <span class="brand-sub">by Anish</span>
+          </div>
+        </div>
+
+        <div class="top-actions">
+          <span id="offline-badge" class="offline-pill hidden" aria-live="polite">
+            <span class="offline-dot"></span> Offline
+          </span>
+          <button
+            type="button"
+            id="btn-theme-cycle"
+            class="icon-btn"
+            aria-label="Switch display theme (Light, Dark, High Contrast)"
+            title="Switch theme"
+          ></button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Dynamic View Area -->
+    <main id="main-content" class="main-content" role="main">
+      <div class="loading-screen">
+        <img src="./icons/icon-192.png" alt="HerdMaster" width="56" height="56" />
+        <p>Loading herd records…</p>
+      </div>
+    </main>
+
+    <!-- Bottom Navigation Bar (Mobile-first, large touch targets) -->
+    <nav class="bottom-nav" id="bottom-nav" aria-label="Primary navigation">
+      <button type="button" class="nav-btn active" data-nav="herd" id="nav-herd">
+        <span class="nav-icon" data-icon="herd"></span>
+        <span class="nav-label">Herd</span>
+      </button>
+      <button type="button" class="nav-btn" data-nav="calving" id="nav-calving">
+        <span class="nav-icon" data-icon="calving"></span>
+        <span class="nav-label">Calving</span>
+      </button>
+      <button type="button" class="nav-fab" id="nav-add" aria-label="Quick add cow">
+        <span class="nav-fab-circle" data-icon="plus"></span>
+        <span class="nav-label">Add</span>
+      </button>
+      <button type="button" class="nav-btn" data-nav="reminders" id="nav-reminders">
+        <span class="nav-icon-wrap">
+          <span class="nav-icon" data-icon="bell"></span>
+          <span class="nav-badge hidden" id="nav-reminders-badge">0</span>
+        </span>
+        <span class="nav-label">Alerts</span>
+      </button>
+      <button type="button" class="nav-btn" data-nav="settings" id="nav-settings">
+        <span class="nav-icon" data-icon="settings"></span>
+        <span class="nav-label">Settings</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Modal / Drawer Root -->
+  <div id="modal-root" aria-live="polite"></div>
+
+  <!-- Lightbox Root -->
+  <div id="lightbox-root"></div>
+
+  <!-- Toast Root -->
+  <div id="toast-root" class="toast-stack" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>
